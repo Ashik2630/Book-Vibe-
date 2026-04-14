@@ -5,25 +5,25 @@ import { toast } from "react-toastify";
 export  const BookContext = createContext();
 const BookProvider = ({ children }) => {
 
-  const [storedBook, setStoredBook] = useState([]);
+  const [readList, setReadList] = useState([]);
   const [wishList, setWishList] = useState([]);
 
   const handleMarkAsRead = (currentBook) => {
-    const isExistBook = storedBook.find(
+    const isExistBook = readList.find(
       (book) => book.bookId === currentBook.bookId,
     );
 
     if (isExistBook) {
       toast.error("The Book is already exist");
     } else {
-      setStoredBook([...storedBook, currentBook]);
+      setReadList([...readList, currentBook]);
       toast.success(`${currentBook.bookName} is added to read list`)
     }
   };
 
   const handleWishList = (currentBook) => {
 
-    const isExistInReadList = storedBook.find((book) => 
+    const isExistInReadList = readList.find((book) => 
         book.bookId  === currentBook.bookId
     );
 
@@ -40,14 +40,14 @@ const BookProvider = ({ children }) => {
     if (isExistBook) {
       toast.error("The Book is already exist");
     } else {
-      setWishList([...storedBook, currentBook]);
+      setWishList([...wishList, currentBook]);
       toast.success(`${currentBook.bookName} is added to wish list`)
     }
   };
 
   const data = {
-    storedBook,
-    setStoredBook,
+    readList,
+    setReadList,
     handleMarkAsRead,
     wishList,
     setWishList,
